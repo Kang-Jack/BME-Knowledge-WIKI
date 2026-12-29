@@ -4,7 +4,7 @@
 .reading-catalog .reading-catalog-count { padding-left: 24px; border-left: 1px solid var(--color-border); }
 .reading-catalog .reading-catalog-count strong { color: var(--color-btn-bg); }
 .reading-catalog-tools { position: sticky; top: 82px; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 320px); gap: 16px; align-items: center; margin-bottom: 20px; padding: 12px; border: 1px solid var(--color-border-light); border-radius: 5px; background: #fcfbf6f5; backdrop-filter: blur(14px); box-shadow: 0 3px 12px #25362908; }
-.reading-catalog .reading-volume-filters { display: flex; gap: 3px; min-width: 0; margin: 0; border: 0; overflow: visible; }
+.reading-catalog .reading-volume-filters { display: flex; flex-wrap: wrap; gap: 4px 3px; min-width: 0; margin: 0; border: 0; overflow: visible; }
 .reading-catalog .reading-volume-filters button { justify-content: center; gap: 6px; min-height: 44px; padding: 8px 11px; border: 1px solid transparent; border-radius: 3px; color: var(--color-text-muted); font: 12px var(--font-sans); transition: color 160ms ease, background 160ms ease; }
 .reading-catalog .reading-volume-filters button.active { border-color: var(--color-btn-bg); background: var(--color-btn-bg); color: #fff9ec; font-weight: 500; }
 .reading-catalog .reading-volume-filters button.active span { color: #d3dfc6; }
