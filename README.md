@@ -24,12 +24,8 @@ A self-hosted knowledge-base website for *Frontiers of Biomedical Engineering* �
 | Home | Knowledge graph |
 |---|---|
 | ![Home](doc/snapshot/homepage.png) | ![Knowledge graph](doc/snapshot/KnowledgeGraph.png) |
-| **Lecture catalog** | **Lecture detail** |
-| ![Lectures](doc/snapshot/lectures.png) | ![Lecture detail](doc/snapshot/lecture-detail.png) |
-| **Podcasts** | **Search** |
-| ![Podcasts](doc/snapshot/podcasts.png) | ![Search](doc/snapshot/search.png) |
-
-(Chinese UI screenshots: `home.png` / `graph.png` in the same folder.)
+| **Lecture catalog** | **Podcasts** |
+| ![Lectures](doc/snapshot/lectures.png) | ![Podcasts](doc/snapshot/podcasts.png) |
 
 ## Quick start
 
@@ -137,13 +133,9 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 
 | 首页 | 知识图谱 |
 |---|---|
-| ![首页](doc/snapshot/home.png) | ![知识图谱](doc/snapshot/graph.png) |
-| **课程目录** | **讲义详情** |
-| ![课程目录](doc/snapshot/lectures.png) | ![讲义详情](doc/snapshot/lecture-detail.png) |
-| **播客** | **搜索** |
-| ![播客](doc/snapshot/podcasts.png) | ![搜索](doc/snapshot/search.png) |
-
-（英文界面截图见同目录 `homepage.png` / `KnowledgeGraph.png`。）
+| ![首页](doc/snapshot/homepage.png) | ![知识图谱](doc/snapshot/KnowledgeGraph.png) |
+| **课程目录** | **播客** |
+| ![课程目录](doc/snapshot/lectures.png) | ![播客](doc/snapshot/podcasts.png) |
 
 ## 素材与许可
 
