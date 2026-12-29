@@ -1,6 +1,17 @@
-*.tsx linguist-detectable=false
-*.jsx linguist-detectable=false
-*.ts linguist-detectable=false
-*.js linguist-detectable=false
+# Show JavaScript as the repository's main language on GitHub.
+# Count React/TypeScript frontend files as JavaScript.
+*.tsx linguist-language=JavaScript
+*.jsx linguist-language=JavaScript
+*.ts linguist-language=JavaScript
+*.js linguist-language=JavaScript
+*.mjs linguist-language=JavaScript
+*.cjs linguist-language=JavaScript
+
+# Exclude Python and styling/markup from language statistics.
+*.py linguist-detectable=false
+*.pyi linguist-detectable=false
 *.css linguist-detectable=false
+*.scss linguist-detectable=false
+*.sass linguist-detectable=false
+*.less linguist-detectable=false
 *.html linguist-detectable=false
