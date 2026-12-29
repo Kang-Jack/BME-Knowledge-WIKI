@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: bme-knowledge-backend:latest
+    volumes:
+      - bme-db:/srv/backend/data
+      # Knowledge sources are bind-mounted: image stays ~220MB and material
+      # updates only need `docker compose up -d backend` (no rebuild).
+      - ./resource:/srv/resource:ro
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: bme-knowledge-web:latest
+    ports:
+      # 站点宿主端口可配置：本机 Windows 默认 8780（8516-8615 为 Hyper-V 保留段）；
+      # 云机（InstaBox/Linux）在 .env 写 WEB_PORT=8580 即可映射 8580→容器80。
+      - "${WEB_PORT:-8780}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  bme-db:

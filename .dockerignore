@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+backend/data
+frontend/vite.log
+frontend/tests
+# Mounted at runtime, never baked into images:
+resource
+.env
+.qwapp
