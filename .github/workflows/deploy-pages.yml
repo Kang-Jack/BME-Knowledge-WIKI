@@ -60,4 +60,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy frontend/dist --project-name=bme-knowledge-wiki
+          # --branch=main marks this as the production deployment; without it
+          # Wrangler uses the git branch name (cloudflare-pages) and the
+          # deploy lands as a preview, leaving the placeholder on production.
+          command: pages deploy frontend/dist --project-name=bme-knowledge-wiki --branch=main
