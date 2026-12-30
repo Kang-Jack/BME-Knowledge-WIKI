@@ -58,7 +58,9 @@ gunzip -c bme-images.tar.gz | docker load
 | Frontend | `frontend/` | `docker compose up -d --build web` |
 | Mixed / unsure | full repo tarball | see below |
 
-> **Gotcha**: plain `docker compose up -d` ignores bind-mounted file changes (no config delta → no restart). Always `--force-recreate backend` after touching `resource/`.
+> **Gotchas**:
+> 1. Plain `docker compose up -d` ignores bind-mounted file changes (no config delta → no restart). Always `--force-recreate backend` after touching `resource/`.
+> 2. Bind mounts resolve at **container creation**. If an update deletes and re-extracts the project directory (`rm -rf bme-knowledge && tar xzf …`), the old container keeps mounting the deleted inode → `/srv/resource` appears empty inside and **all podcast audio 404s** while the API still lists episodes. After any full-tarball replacement use `docker compose up -d --build --force-recreate` (or `docker compose down` first).
 
 Full-tarball workflow:
 
@@ -70,7 +72,7 @@ tar czf bme-deploy.tar.gz --exclude='node_modules' --exclude='dist' \
 # server: replace & rebuild
 cd ~/bme-knowledge && docker compose down
 cd ~ && rm -rf bme-knowledge && tar xzf bme-deploy.tar.gz && rm bme-deploy.tar.gz
-cd bme-knowledge && docker compose up -d --build
+cd bme-knowledge && docker compose down && docker compose up -d --build --force-recreate
 
 # verify
 docker logs bme-knowledge-backend-1 | grep Synced
