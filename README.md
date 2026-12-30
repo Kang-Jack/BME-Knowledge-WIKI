@@ -59,7 +59,7 @@ resource/           Source material bundled with the repo:
   wiki/               25 lecture summaries + 90 concepts + 67 entities (markdown + YAML frontmatter)
   lectures/           Original lecture transcripts (zh + -en bilingual)
   podcasts/           13 audio episodes (.m4a) + ../podcasts.json episode→lecture manifest
-doc/                Installation, image packaging & deployment guides
+doc/                Installation, image packaging & deployment guides (+ UI screenshots in doc/snapshot/)
 docker-compose.yml  backend + web (nginx) with bind-mounted resource/ (image stays ~205 MB)
 ```
 
