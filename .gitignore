@@ -15,6 +15,7 @@ backend/data/*.db-*
 # Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/public/data/
 *.log
 
 # Environment

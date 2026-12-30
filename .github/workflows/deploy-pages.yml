@@ -1,0 +1,63 @@
+name: Deploy to Cloudflare Pages
+
+# Pure-static deployment: export API responses to JSON, build the frontend
+# in static mode, copy podcast audio, deploy to Cloudflare Pages.
+# Requires repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# The Pages project (Direct Upload type) must exist first; its name is below.
+
+on:
+  push:
+    branches: [cloudflare-pages]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync database and export static JSON
+        working-directory: backend
+        run: |
+          pip install .
+          python scripts/sync.py
+          python export_static.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend (static mode)
+        working-directory: frontend
+        env:
+          VITE_STATIC: "1"
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copy podcast audio and check Pages limits
+        run: |
+          mkdir -p frontend/dist/media/podcasts
+          cp resource/podcasts/*.m4a frontend/dist/media/podcasts/
+          echo "files: $(find frontend/dist -type f | wc -l)"
+          oversized=$(find frontend/dist -type f -size +25M)
+          if [ -n "$oversized" ]; then
+            echo "Files over the 25 MiB Pages limit:"; echo "$oversized"; exit 1
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy frontend/dist --project-name=bme-knowledge-wiki
